@@ -1,0 +1,376 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500&display=swap");
+
+:root {
+  --ink: #12131a;
+  --paper: #eef0f6;
+  --line: #2a2c3a;
+  --accent: #ff3b73;
+  --accent-dim: #7a2540;
+  --ok: #35d48a;
+  --wait: #f5b942;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ink);
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(255,59,115,0.10), transparent 40%),
+    radial-gradient(circle at 85% 90%, rgba(255,59,115,0.08), transparent 45%);
+  font-family: "Inter", sans-serif;
+  color: var(--paper);
+  padding: 24px;
+}
+
+.card {
+  width: 100%;
+  max-width: 420px;
+  background: #191a24;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 32px 28px;
+  position: relative;
+}
+
+/* 티켓 절취선 느낌 */
+.card::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 3px;
+  background: repeating-linear-gradient(
+    90deg, var(--accent) 0 10px, transparent 10px 18px
+  );
+  opacity: 0.5;
+}
+
+.badge {
+  display: inline-block;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid var(--accent-dim);
+  padding: 3px 8px;
+  border-radius: 2px;
+  margin: 0 0 14px;
+}
+
+h1 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 0 0 20px;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 14px;
+  border-top: 1px dashed var(--line);
+  border-bottom: 1px dashed var(--line);
+  padding: 12px 0;
+  margin-bottom: 20px;
+  color: var(--paper);
+}
+
+.stats .sub {
+  color: #8a8ca0;
+  font-size: 12px;
+}
+
+.countdown {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.countdown-label {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8a8ca0;
+  margin-bottom: 6px;
+}
+
+.countdown-time {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  text-shadow: 0 0 18px rgba(255,59,115,0.35);
+}
+
+.countdown-time.live {
+  color: var(--ok);
+  text-shadow: 0 0 18px rgba(53,212,138,0.35);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+label {
+  font-size: 12px;
+  color: #8a8ca0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+input {
+  background: #12131a;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 10px 12px;
+  color: var(--paper);
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+}
+
+input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+button {
+  margin-top: 4px;
+  padding: 13px;
+  border: none;
+  border-radius: 3px;
+  background: var(--accent);
+  color: #fff;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform 0.08s ease, background 0.15s ease;
+}
+
+button:disabled {
+  background: #35364a;
+  color: #6b6d80;
+  cursor: not-allowed;
+}
+
+button:not(:disabled):hover { background: #ff5589; }
+button:not(:disabled):active { transform: scale(0.98); }
+
+.result {
+  margin-top: 18px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.result.ok { color: var(--ok); }
+.result.wait { color: var(--wait); }
+.result.error { color: var(--accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  button { transition: none; }
+}
+
+/* ---- 네비게이션 ---- */
+.topnav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  margin-bottom: 18px;
+}
+
+.topnav a {
+  color: #8a8ca0;
+  text-decoration: none;
+}
+
+.topnav a:hover { color: var(--accent); }
+
+/* ---- 이벤트 목록 (홈) ---- */
+.event-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.event-item {
+  display: block;
+  text-decoration: none;
+  color: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 14px;
+  transition: border-color 0.15s ease;
+}
+
+.event-item:hover { border-color: var(--accent-dim); }
+
+.event-item-top { margin-bottom: 6px; }
+
+.event-item-badge {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8a8ca0;
+  border: 1px solid var(--line);
+  padding: 2px 6px;
+  border-radius: 2px;
+}
+
+.event-item-badge.live {
+  color: var(--ok);
+  border-color: var(--ok);
+}
+
+.event-item-badge.closed {
+  color: #6b6d80;
+}
+
+.event-item-name {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.event-item-meta {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  color: #8a8ca0;
+}
+
+/* ---- 마이페이지 ---- */
+.lookup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.lookup-form label {
+  font-size: 12px;
+  color: #8a8ca0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.my-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.my-item {
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 14px;
+}
+
+.my-item-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+}
+
+.my-item-status {
+  padding: 2px 6px;
+  border-radius: 2px;
+  border: 1px solid var(--line);
+  letter-spacing: 0.05em;
+}
+
+.my-item-status.ok { color: var(--ok); border-color: var(--ok); }
+.my-item-status.wait { color: var(--wait); border-color: var(--wait); }
+
+.my-item-eventstatus { color: #8a8ca0; }
+
+.my-item-name {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.my-item-meta {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  color: #8a8ca0;
+  margin-bottom: 2px;
+}
+
+.my-item-id {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  color: #4d4f60;
+  word-break: break-all;
+}
+
+.my-item-speed {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  color: var(--ok);
+  margin-bottom: 4px;
+}
+
+.my-item-speed.slow { color: var(--wait); }
+.my-item-speed.late { color: var(--accent); }
+
+.empty-state {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13px;
+  color: #8a8ca0;
+  text-align: center;
+  padding: 20px 0;
+}
+
+.mock-notice {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  color: #6b6d80;
+  letter-spacing: 0.02em;
+}
+
+/* ---- 오픈 대비 반응 속도 표시 ---- */
+.timing {
+  margin-top: 16px;
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 14px;
+}
+
+.timing-label {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: #8a8ca0;
+  margin-bottom: 6px;
+}
+
+.timing-value {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--ok);
+}
+
+.timing-value.slow { color: var(--wait); }
+.timing-value.late { color: var(--accent); }

@@ -1,0 +1,20 @@
+{
+  "name": "fan-event-app",
+  "version": "1.0.0",
+  "description": "팬 이벤트 신청 연습용 미니 서비스 (Snowflake ID + 동시성 처리 정원 관리)",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node src/server.js",
+    "loadtest": "node test/load-test.js",
+    "reset-db": "node src/reset-db.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.3.0",
+    "express": "^4.21.0"
+  },
+  "devDependencies": {
+    "axios": "^1.7.7"
+  }
+}

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>마이페이지 - 응모 내역</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="card">
+    <div class="topnav">
+      <a href="/">← 이벤트 목록</a>
+    </div>
+    <h1>마이페이지</h1>
+    <p class="mock-notice">⚠ 데모용: 로그인 없이 연락처만으로 조회합니다 (실제 서비스라면 반드시 인증 필요)</p>
+
+    <form id="lookupForm" class="lookup-form">
+      <label>신청할 때 입력한 연락처
+        <input type="text" id="contact" required placeholder="MX-000000 또는 전화번호" />
+      </label>
+      <button type="submit">응모 내역 조회</button>
+    </form>
+
+    <div id="myList" class="my-list"></div>
+  </div>
+
+  <script src="/mypage.js"></script>
+</body>
+</html>

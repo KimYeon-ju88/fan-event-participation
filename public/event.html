@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>연습용 팬 이벤트 신청</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="card">
+    <div class="topnav">
+      <a href="/">← 이벤트 목록</a>
+      <a href="/mypage.html">마이페이지</a>
+    </div>
+    <p class="badge" id="statusBadge">불러오는 중...</p>
+    <h1 id="eventName">이벤트 불러오는 중...</h1>
+
+    <div class="stats">
+      <div><span id="confirmedCount">-</span> / <span id="capacity">-</span> 명 확정</div>
+      <div class="sub">예비 <span id="waitlistCount">-</span> / <span id="reserveCapacity">-</span> 명</div>
+    </div>
+
+    <div class="countdown" id="countdownBox">
+      <div class="countdown-label" id="countdownLabel">신청 시작까지</div>
+      <div class="countdown-time" id="countdownTime">--:--</div>
+    </div>
+
+    <form id="applyForm">
+      <label>이름
+        <input type="text" id="name" required placeholder="홍길동" />
+      </label>
+      <label>연락처 (또는 회원번호)
+        <input type="text" id="contact" required placeholder="MX-000000 또는 전화번호" />
+      </label>
+      <button type="submit" id="submitBtn" disabled>신청하기</button>
+    </form>
+
+    <div class="result" id="result"></div>
+    <div class="timing" id="timing" style="display:none;">
+      <div class="timing-label">오픈 시각 대비 접수 시각</div>
+      <div class="timing-value" id="timingValue">+0ms</div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

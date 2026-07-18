@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>연습용 팬 이벤트</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="card">
+    <div class="topnav">
+      <span class="mock-notice">이벤트 목록</span>
+      <a href="/mypage.html">마이페이지 →</a>
+    </div>
+    <h1>진행 중인 이벤트</h1>
+    <div id="eventList" class="event-list">불러오는 중...</div>
+  </div>
+
+  <script>
+    async function loadEvents() {
+      const res = await fetch("/api/events");
+      const data = await res.json();
+      const box = document.getElementById("eventList");
+      box.innerHTML = "";
+
+      const statusMap = { SCHEDULED: "신청 예정", OPEN: "신청 접수 중", CLOSED: "신청 마감" };
+      const statusClass = { SCHEDULED: "", OPEN: "live", CLOSED: "closed" };
+
+      for (const ev of data.events) {
+        const item = document.createElement("a");
+        item.href = `/event.html?id=${ev.id}`;
+        item.className = "event-item";
+        item.innerHTML = `
+          <div class="event-item-top">
+            <span class="event-item-badge ${statusClass[ev.progressStatus]}">${statusMap[ev.progressStatus]}</span>
+          </div>
+          <div class="event-item-name">${ev.name}</div>
+          <div class="event-item-meta">정원 ${ev.capacity} + 예비 ${ev.reserveCapacity}</div>
+        `;
+        box.appendChild(item);
+      }
+    }
+    loadEvents();
+    setInterval(loadEvents, 5000);
+  </script>
+</body>
+</html>
